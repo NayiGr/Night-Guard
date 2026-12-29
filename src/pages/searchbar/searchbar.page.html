@@ -1,11 +1,11 @@
 <div class="item-group">
   <div id="searchbar" (mouseenter)="enterGroup()" (mouseleave)="leaveGroup(inputElement)">
-    <div class="form-item" [class.open-drop]="isDropList" [class.open-cache]="isFocus&&keywords.length">
+    <div class="form-item" [class.open-drop]="isDropList" [class.open-cache]="isFocus && keywords.length && !isDropList">
       <div class="mode-btn" (click)="showDrop(!this.isDropList)">
         <img [src]="currMode?.local" alt="" width="24" draggable="false">
       </div>
       <form action="" (ngSubmit)="search()">
-        <input id="searchInput" name="search" type="text" autocomplete="off" [(ngModel)]="value" (focus)="showDrop(false)" (blur)="inputBlur()"
+        <input id="searchInput" name="search" type="text" autocomplete="off" [(ngModel)]="value" (focus)="showCache()" (blur)="inputBlur()"
                (input)="inputKeyword()" #inputElement/>
       </form>
       <div class="search-icon" (click)="search()">
@@ -23,7 +23,7 @@
       </div>
     </div>
 
-    <div class="cache-keyword" *ngIf="isFocus&&keywords.length">
+    <div class="cache-keyword" *ngIf="isFocus && keywords.length && !isDropList">
       <ng-container *ngFor="let k of keywords; let i=index">
         <label *ngIf="i < 10">
           <span (click)="selectKeyword(k, inputElement)">
