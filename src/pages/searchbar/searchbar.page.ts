@@ -40,23 +40,29 @@ export class SearchbarPage implements OnInit {
 
   public showDrop(isDropList) {
     if (isDropList) {
-      this.isDropList = isDropList;
+      this.isDropList = true;
       setTimeout(() => {
         this.isShell = this.isDropList;
       }, 100);
     } else {
-      this.kList = this.pages.getCacheKeyword();
-      this.keywords = JSON.parse(JSON.stringify(this.kList));
-      if (this.value) {
-        this.inputKeyword();
-      }
-      this.isFocus = true;
-      this.isGroupArea = true;
-      this.isShell = isDropList;
+      this.isShell = false;
       setTimeout(() => {
         this.isDropList = this.isShell;
       }, 100);
     }
+  }
+
+  public showCache() {
+    if (this.isDropList) {
+      return;
+    }
+    this.kList = this.pages.getCacheKeyword();
+    this.keywords = JSON.parse(JSON.stringify(this.kList));
+    if (this.value) {
+      this.inputKeyword();
+    }
+    this.isFocus = true;
+    this.isGroupArea = true;
   }
 
   public search() {
